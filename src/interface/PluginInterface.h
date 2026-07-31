@@ -39,6 +39,6 @@ public:
 // Bump the trailing version whenever the interface shape changes: a plugin
 // built against 1.0 then fails qobject_cast cleanly against a 1.1 host,
 // instead of loading with a vtable mismatch.
-Q_DECLARE_INTERFACE(PluginInterface, "com.epistatic.ComponentInterface/1.0")
+Q_DECLARE_INTERFACE(PluginInterface, "org.epistatic.PluginInterface/1.0")
 
 #endif //DTP_PLUGININTERFACE_H
