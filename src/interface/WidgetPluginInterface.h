@@ -1,7 +1,8 @@
 #ifndef DTP_WIDGETPLUGIN_H
 #define DTP_WIDGETPLUGIN_H
+#include "PluginInterface.h"
+
 #include <QWidget>
-#include "interface/PluginInterface.h"
 
 class WidgetPluginInterface : public PluginInterface {
    public:
@@ -16,6 +17,6 @@ class WidgetPluginInterface : public PluginInterface {
     WidgetPluginInterface& operator=(WidgetPluginInterface&&) noexcept = delete;
 };
 
-Q_DECLARE_INTERFACE(WidgetPluginInterface, "org.epistatic.WidgetPlugin/1.0")
+Q_DECLARE_INTERFACE(WidgetPluginInterface, "org.epistatic.WidgetPluginInterface/1.0")
 
 #endif  // DTP_WIDGETPLUGIN_H

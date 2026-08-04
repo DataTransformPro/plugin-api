@@ -14,9 +14,9 @@ struct DensityPoint {
 // Kernel density specific capabilities, split out from WidgetPlugin/PluginInterface
 // so the host can drive this plugin's chart-specific behavior without ever
 // linking against (or including a header from) the closed-source concrete class.
-class KernelDensityInterface : public  WidgetPluginInterface {
+class KernelDensityPluginInterface : public  WidgetPluginInterface {
    public:
-    ~KernelDensityInterface() override = default;
+    ~KernelDensityPluginInterface() override = default;
 
     virtual void setTitle(const QString& title) const = 0;
 
@@ -26,6 +26,6 @@ class KernelDensityInterface : public  WidgetPluginInterface {
     virtual void addData(QVector<DensityPoint> data) const = 0;
 };
 
-Q_DECLARE_INTERFACE(KernelDensityInterface, "org.epistatic.KernelDensityInterface/1.0")
+Q_DECLARE_INTERFACE(KernelDensityPluginInterface, "org.epistatic.KernelDensityPluginInterface/1.0")
 
 #endif  // DTP_KERNELDENSITYINTERFACE_H

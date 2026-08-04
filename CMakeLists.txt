@@ -11,6 +11,8 @@ find_package(Qt6 COMPONENTS
 add_library(plugin_api INTERFACE
         src/model/PluginVersion.h
         src/interface/PluginInterface.h
+        src/interface/KernelDensityPluginInterface.h
+        src/interface/WidgetPluginInterface.h
 )
 
 target_include_directories(plugin_api INTERFACE
@@ -20,3 +22,4 @@ target_include_directories(plugin_api INTERFACE
 target_link_libraries(plugin_api INTERFACE
         Qt::Core
 )
+
