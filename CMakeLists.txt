@@ -25,19 +25,18 @@ target_link_libraries(plugin_api INTERFACE
 
 # Release tagging: bump the version in the VERSION file, then run
 #   cmake --build <build-dir> --target release
-# to commit the pending changes and tag them, without running git by hand.
+# to commit the pending changes, tag, and push, without running git by hand.
+# VERSION is re-read inside cmake/Release.cmake at build time, not here, so a
+# bump doesn't require reconfiguring first.
 find_package(Git REQUIRED)
 
-file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" PLUGIN_API_VERSION LIMIT_COUNT 1)
-
 add_custom_target(release
-        COMMAND ${GIT_EXECUTABLE} add -A
-        COMMAND ${GIT_EXECUTABLE} commit -m "Release ${PLUGIN_API_VERSION}"
-        COMMAND ${GIT_EXECUTABLE} tag ${PLUGIN_API_VERSION}
-        COMMAND ${GIT_EXECUTABLE} tag push
-        COMMAND ${GIT_EXECUTABLE} push origin ${PLUGIN_API_VERSION}
+        COMMAND ${CMAKE_COMMAND}
+                -DGIT_EXECUTABLE=${GIT_EXECUTABLE}
+                -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}
+                -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Release.cmake
         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-        COMMENT "Committing, tagging, and pushing release ${PLUGIN_API_VERSION} (from VERSION) to origin"
+        COMMENT "Committing, tagging, and pushing release (from VERSION) to origin"
         VERBATIM
 )
 
