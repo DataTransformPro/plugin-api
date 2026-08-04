@@ -20,19 +20,13 @@ public:
     virtual ~PluginInterface() = default;
     virtual PluginVersion version() = 0;
 
-    // --- Licensing: status/lifecycle only. Verification and key derivation
-    // stay entirely inside the plugin
+    virtual QString pluginName() = 0;
+    virtual QString pluginDescription() = 0;
 
-    // Host passes through whatever text the user pasted into an "Activate
-    // License" dialog. Plugin owns license verification
-    // Return value is for inline UX feedback only -
-    // it is NOT the actual enforcement boundary.
     virtual bool activateLicense(const QString& pastedLicenseText) = 0;
 
-    // For the host to render a status badge, enable/disable a menu item, or
-    // show an "expires in N days" banner.
     virtual LicenseStatus licenseStatus() const = 0;
-    virtual QDate licenseExpiryDate() const = 0; // invalid QDate if Unlicensed
+    virtual QDate licenseExpiryDate() const = 0;
 };
 
 // Unique Interface Identifier for Qt's meta-object system.

@@ -23,3 +23,19 @@ target_link_libraries(plugin_api INTERFACE
         Qt::Core
 )
 
+# Release tagging: bump the version in the VERSION file, then run
+#   cmake --build <build-dir> --target release
+# to commit the pending changes and tag them, without running git by hand.
+find_package(Git REQUIRED)
+
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" PLUGIN_API_VERSION LIMIT_COUNT 1)
+
+add_custom_target(release
+        COMMAND ${GIT_EXECUTABLE} add -A
+        COMMAND ${GIT_EXECUTABLE} commit -m "Release ${PLUGIN_API_VERSION}"
+        COMMAND ${GIT_EXECUTABLE} tag ${PLUGIN_API_VERSION}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        COMMENT "Committing pending changes and tagging release ${PLUGIN_API_VERSION} (from VERSION)"
+        VERBATIM
+)
+
