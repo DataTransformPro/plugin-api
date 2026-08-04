@@ -34,7 +34,7 @@ add_custom_target(release
         COMMAND ${GIT_EXECUTABLE} add -A
         COMMAND ${GIT_EXECUTABLE} commit -m "Release ${PLUGIN_API_VERSION}"
         COMMAND ${GIT_EXECUTABLE} tag ${PLUGIN_API_VERSION}
-        COMMAND ${GIT_EXECUTABLE} push
+        COMMAND ${GIT_EXECUTABLE} tag push
         COMMAND ${GIT_EXECUTABLE} push origin ${PLUGIN_API_VERSION}
         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
         COMMENT "Committing, tagging, and pushing release ${PLUGIN_API_VERSION} (from VERSION) to origin"
