@@ -1,6 +1,7 @@
 #ifndef DTP_PLUGINVERSION_H
 #define DTP_PLUGINVERSION_H
 
+#include <QString>
 
 struct PluginVersion {
     int major;
@@ -8,6 +9,11 @@ struct PluginVersion {
     int patch;
 
     PluginVersion(int major, int minor, int patch) : major(major), minor(minor), patch(patch) {}
+
+    QString toString()
+    {
+        return QString("%1.%2.%3").arg(major).arg(minor).arg(patch);
+    }
 };
 
 
