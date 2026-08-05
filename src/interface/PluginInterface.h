@@ -6,7 +6,7 @@
 #include <QString>
 #include <QDate>
 
-#include "../model/PluginVersion.h"
+#include "PluginVersion.h"
 
 enum class LicenseStatus {
     Unlicensed,  // no key ever activated
