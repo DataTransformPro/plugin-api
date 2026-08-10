@@ -11,8 +11,12 @@ struct PluginVersion {
   PluginVersion(int major, int minor, int patch)
       : major(major), minor(minor), patch(patch) {}
 
-  QString toString() {
+  QString toString() const {
     return QString("%1.%2.%3").arg(major).arg(minor).arg(patch);
+  }
+
+  bool operator==(const PluginVersion &rhs) const {
+    return major == rhs.major && minor == rhs.minor && patch == rhs.patch;
   }
 };
 

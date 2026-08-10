@@ -9,12 +9,8 @@ public:
   WidgetPluginInterface() = default;
   ~WidgetPluginInterface() override = default;
 
+  // application owns the widget created
   virtual QWidget *createWidget() = 0;
-
-  WidgetPluginInterface(const WidgetPluginInterface &) = delete;
-  WidgetPluginInterface &operator=(const WidgetPluginInterface &) = delete;
-  WidgetPluginInterface(WidgetPluginInterface &&) noexcept = delete;
-  WidgetPluginInterface &operator=(WidgetPluginInterface &&) noexcept = delete;
 };
 
 Q_DECLARE_INTERFACE(WidgetPluginInterface,

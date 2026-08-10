@@ -16,16 +16,22 @@ enum class LicenseStatus {
 
 class PluginInterface {
 public:
+  PluginInterface() = default;
   virtual ~PluginInterface() = default;
-  virtual PluginVersion version() = 0;
+  virtual PluginVersion version() const = 0;
 
-  virtual QString pluginName() = 0;
-  virtual QString pluginDescription() = 0;
+  virtual QString pluginName() const = 0;
+  virtual QString pluginDescription() const = 0;
 
   virtual bool activateLicense(const QString &pastedLicenseText) = 0;
 
   virtual LicenseStatus licenseStatus() const = 0;
   virtual QDate licenseExpiryDate() const = 0;
+
+  PluginInterface(const PluginInterface &) = delete;
+  PluginInterface &operator=(const PluginInterface &) = delete;
+  PluginInterface(PluginInterface &&) noexcept = delete;
+  PluginInterface &operator=(PluginInterface &&) noexcept = delete;
 };
 
 // Unique Interface Identifier for Qt's meta-object system.
