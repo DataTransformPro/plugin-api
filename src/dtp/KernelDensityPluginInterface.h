@@ -26,7 +26,7 @@ public:
   // QVector (not std::vector) because Qt's containers are more ABI-stable
   // across builds using the same Qt version, and the host app and this
   // plugin already share Qt across the plugin boundary.
-  virtual void addData(QVector<DensityPoint> data) const = 0;
+  virtual void addData(QVector<DensityPoint>& data) const = 0;
 };
 
 Q_DECLARE_INTERFACE(KernelDensityPluginInterface,
