@@ -4,17 +4,16 @@
 #include <QString>
 
 struct PluginVersion {
-    int major;
-    int minor;
-    int patch;
+  int major;
+  int minor;
+  int patch;
 
-    PluginVersion(int major, int minor, int patch) : major(major), minor(minor), patch(patch) {}
+  PluginVersion(int major, int minor, int patch)
+      : major(major), minor(minor), patch(patch) {}
 
-    QString toString()
-    {
-        return QString("%1.%2.%3").arg(major).arg(minor).arg(patch);
-    }
+  QString toString() {
+    return QString("%1.%2.%3").arg(major).arg(minor).arg(patch);
+  }
 };
 
-
-#endif //DTP_PLUGINVERSION_H
+#endif // DTP_PLUGINVERSION_H

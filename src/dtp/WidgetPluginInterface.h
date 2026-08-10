@@ -5,18 +5,19 @@
 #include <QWidget>
 
 class WidgetPluginInterface : public PluginInterface {
-   public:
-    WidgetPluginInterface() = default;
-    ~WidgetPluginInterface() override = default;
+public:
+  WidgetPluginInterface() = default;
+  ~WidgetPluginInterface() override = default;
 
-    virtual QWidget* createWidget() = 0;
+  virtual QWidget *createWidget() = 0;
 
-    WidgetPluginInterface(const WidgetPluginInterface&) = delete;
-    WidgetPluginInterface& operator=(const WidgetPluginInterface&) = delete;
-    WidgetPluginInterface(WidgetPluginInterface&&) noexcept = delete;
-    WidgetPluginInterface& operator=(WidgetPluginInterface&&) noexcept = delete;
+  WidgetPluginInterface(const WidgetPluginInterface &) = delete;
+  WidgetPluginInterface &operator=(const WidgetPluginInterface &) = delete;
+  WidgetPluginInterface(WidgetPluginInterface &&) noexcept = delete;
+  WidgetPluginInterface &operator=(WidgetPluginInterface &&) noexcept = delete;
 };
 
-Q_DECLARE_INTERFACE(WidgetPluginInterface, "org.epistatic.WidgetPluginInterface/1.0")
+Q_DECLARE_INTERFACE(WidgetPluginInterface,
+                    "org.epistatic.WidgetPluginInterface/1.0")
 
-#endif  // DTP_WIDGETPLUGIN_H
+#endif // DTP_WIDGETPLUGIN_H
