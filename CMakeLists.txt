@@ -5,15 +5,20 @@ set(CMAKE_CXX_STANDARD 20)
 
 find_package(Qt6 COMPONENTS
         Core
+        Widgets
         REQUIRED)
 
-
-add_library(plugin_api INTERFACE
+set(PLUGIN_API_HEADERS
         src/dtp/PluginVersion.h
         src/dtp/PluginInterface.h
         src/dtp/KernelDensityPluginInterface.h
         src/dtp/WidgetPluginInterface.h
         src/dtp/model/FileReport.h
+        src/dtp/model/ColumnReport.h
+)
+
+add_library(plugin_api INTERFACE
+        ${PLUGIN_API_HEADERS}
 )
 
 target_include_directories(plugin_api INTERFACE
@@ -21,7 +26,29 @@ target_include_directories(plugin_api INTERFACE
 )
 
 target_link_libraries(plugin_api INTERFACE
-        Qt::Core
+        Qt::Widgets
+)
+
+# plugin_api is header-only (INTERFACE), so nothing ever actually compiles
+# these headers on their own. Generate one stub .cpp per header that just
+# includes it, and compile those, so a header that's missing an #include (and
+# only "works" today because whatever includes it happens to pull the
+# dependency in first) fails here instead of in a plugin's build.
+set(HEADER_CHECK_SOURCES "")
+foreach(HEADER ${PLUGIN_API_HEADERS})
+    file(RELATIVE_PATH HEADER_REL "${CMAKE_CURRENT_SOURCE_DIR}/src" "${CMAKE_CURRENT_SOURCE_DIR}/${HEADER}")
+    get_filename_component(HEADER_NAME ${HEADER} NAME_WE)
+    set(STUB_SOURCE "${CMAKE_BINARY_DIR}/header_check/${HEADER_NAME}.cpp")
+    file(WRITE "${STUB_SOURCE}" "#include \"${HEADER_REL}\"\n")
+    list(APPEND HEADER_CHECK_SOURCES "${STUB_SOURCE}")
+endforeach()
+
+add_library(plugin_api_header_check OBJECT
+        ${HEADER_CHECK_SOURCES}
+)
+
+target_link_libraries(plugin_api_header_check PRIVATE
+        plugin_api
 )
 
 # Release tagging: bump the version in the VERSION file, then run

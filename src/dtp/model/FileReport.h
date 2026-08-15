@@ -1,16 +1,17 @@
 #ifndef DTP_FILEREPORT_H
 #define DTP_FILEREPORT_H
 
-#include <map>
-#include <string>
-#include <vector>
+#include "ColumnReport.h"
+
+#include <QString>
+#include <QVector>
 
 struct FileReport {
-  std::string path;
+  QString path;
   unsigned rows;
   unsigned columns;
 
-  std::vector<std::map<std::string, std::string>> data;
+  QVector<ColumnReport> data;
 };
 
 #endif // DTP_FILEREPORT_H
