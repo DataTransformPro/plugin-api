@@ -13,6 +13,7 @@ add_library(plugin_api INTERFACE
         src/dtp/PluginInterface.h
         src/dtp/KernelDensityPluginInterface.h
         src/dtp/WidgetPluginInterface.h
+        src/dtp/model/FileReport.h
 )
 
 target_include_directories(plugin_api INTERFACE
