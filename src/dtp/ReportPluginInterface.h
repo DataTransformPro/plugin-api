@@ -1,6 +1,7 @@
 #ifndef DTP_REPORTPLUGININTERFACE_H
 #define DTP_REPORTPLUGININTERFACE_H
 #include "PluginInterface.h"
+#include "model/FileReport.h"
 
 class ReportPluginInterface : public PluginInterface {
 public:
@@ -8,7 +9,7 @@ public:
   ~ReportPluginInterface() override = default;
 
   // application owns the widget created
-  virtual QString createReport() = 0;
+  virtual QString createReport(const FileReport &report) = 0;
 };
 
 Q_DECLARE_INTERFACE(ReportPluginInterface,
