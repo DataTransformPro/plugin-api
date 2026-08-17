@@ -15,6 +15,7 @@ set(PLUGIN_API_HEADERS
         src/dtp/WidgetPluginInterface.h
         src/dtp/model/FileReport.h
         src/dtp/model/ColumnReport.h
+        src/dtp/ReportPluginInterface.h
 )
 
 add_library(plugin_api INTERFACE
