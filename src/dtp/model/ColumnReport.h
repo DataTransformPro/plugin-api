@@ -5,11 +5,11 @@
 #include <QString>
 
 struct ColumnReport {
-  QString name;
-  unsigned position;
-  QString type;
+    QString name;
+    unsigned position;
+    QString type;
 
-  QMap<QString, QString> data;
+    QMap<QString, QString> data;
 };
 
-#endif // DTP_COLUMNREPORT_H
+#endif  // DTP_COLUMNREPORT_H

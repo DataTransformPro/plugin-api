@@ -8,30 +8,30 @@
 #include "PluginVersion.h"
 
 enum class LicenseStatus {
-  Unlicensed, // no key ever activated
-  Valid,
-  Expired,
-  Invalid // key present but fails verification (tampered/wrong plugin/corrupt)
+    Unlicensed,  // no key ever activated
+    Valid,
+    Expired,
+    Invalid  // key present but fails verification (tampered/wrong plugin/corrupt)
 };
 
 class PluginInterface {
-public:
-  PluginInterface() = default;
-  virtual ~PluginInterface() = default;
-  virtual PluginVersion version() const = 0;
+   public:
+    PluginInterface() = default;
+    virtual ~PluginInterface() = default;
+    virtual PluginVersion version() const = 0;
 
-  virtual QString pluginName() const = 0;
-  virtual QString pluginDescription() const = 0;
+    virtual QString pluginName() const = 0;
+    virtual QString pluginDescription() const = 0;
 
-  virtual bool activateLicense(const QString &pastedLicenseText) = 0;
+    virtual bool activateLicense(const QString& pastedLicenseText) = 0;
 
-  virtual LicenseStatus licenseStatus() const = 0;
-  virtual QDate licenseExpiryDate() const = 0;
+    virtual LicenseStatus licenseStatus() const = 0;
+    virtual QDate licenseExpiryDate() const = 0;
 
-  PluginInterface(const PluginInterface &) = delete;
-  PluginInterface &operator=(const PluginInterface &) = delete;
-  PluginInterface(PluginInterface &&) noexcept = delete;
-  PluginInterface &operator=(PluginInterface &&) noexcept = delete;
+    PluginInterface(const PluginInterface&) = delete;
+    PluginInterface& operator=(const PluginInterface&) = delete;
+    PluginInterface(PluginInterface&&) noexcept = delete;
+    PluginInterface& operator=(PluginInterface&&) noexcept = delete;
 };
 
 // Unique Interface Identifier for Qt's meta-object system.
@@ -40,4 +40,4 @@ public:
 // instead of loading with a vtable mismatch.
 Q_DECLARE_INTERFACE(PluginInterface, "org.epistatic.PluginInterface/1.0")
 
-#endif // DTP_PLUGININTERFACE_H
+#endif  // DTP_PLUGININTERFACE_H

@@ -4,15 +4,14 @@
 #include "model/FileReport.h"
 
 class ReportPluginInterface : public PluginInterface {
-public:
-  ReportPluginInterface() = default;
-  ~ReportPluginInterface() override = default;
+   public:
+    ReportPluginInterface() = default;
+    ~ReportPluginInterface() override = default;
 
-  // application owns the widget created
-  virtual QString createReport(const FileReport &report) = 0;
+    // application owns the widget created
+    virtual QString createReport(const FileReport& report) = 0;
 };
 
-Q_DECLARE_INTERFACE(ReportPluginInterface,
-                    "org.epistatic.ReportPluginInterface/1.0")
+Q_DECLARE_INTERFACE(ReportPluginInterface, "org.epistatic.ReportPluginInterface/1.0")
 
-#endif // DTP_REPORTPLUGININTERFACE_H
+#endif  // DTP_REPORTPLUGININTERFACE_H

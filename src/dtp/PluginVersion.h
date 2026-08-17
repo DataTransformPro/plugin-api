@@ -4,20 +4,20 @@
 #include <QString>
 
 struct PluginVersion {
-  int major;
-  int minor;
-  int patch;
+    int major;
+    int minor;
+    int patch;
 
-  PluginVersion(int major, int minor, int patch)
-      : major(major), minor(minor), patch(patch) {}
+    PluginVersion(int major, int minor, int patch) : major(major), minor(minor), patch(patch) {
+    }
 
-  QString toString() const {
-    return QString("%1.%2.%3").arg(major).arg(minor).arg(patch);
-  }
+    QString toString() const {
+        return QString("%1.%2.%3").arg(major).arg(minor).arg(patch);
+    }
 
-  bool operator==(const PluginVersion &rhs) const {
-    return major == rhs.major && minor == rhs.minor && patch == rhs.patch;
-  }
+    bool operator==(const PluginVersion& rhs) const {
+        return major == rhs.major && minor == rhs.minor && patch == rhs.patch;
+    }
 };
 
-#endif // DTP_PLUGINVERSION_H
+#endif  // DTP_PLUGINVERSION_H

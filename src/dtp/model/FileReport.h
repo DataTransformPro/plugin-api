@@ -7,11 +7,11 @@
 #include <QVector>
 
 struct FileReport {
-  QString path;
-  unsigned rows;
-  unsigned columns;
+    QString path;
+    unsigned rows;
+    unsigned columns;
 
-  QVector<ColumnReport> data;
+    QVector<ColumnReport> data;
 };
 
-#endif // DTP_FILEREPORT_H
+#endif  // DTP_FILEREPORT_H
