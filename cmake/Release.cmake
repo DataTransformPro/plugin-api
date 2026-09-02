@@ -10,10 +10,19 @@ execute_process(
         COMMAND_ERROR_IS_FATAL ANY
 )
 execute_process(
-        COMMAND ${GIT_EXECUTABLE} commit -m "Release ${RELEASE_VERSION}"
+        COMMAND ${GIT_EXECUTABLE} diff --cached --quiet
         WORKING_DIRECTORY ${SOURCE_DIR}
-        COMMAND_ERROR_IS_FATAL ANY
+        RESULT_VARIABLE GIT_HAS_STAGED_CHANGES
 )
+if(GIT_HAS_STAGED_CHANGES)
+    execute_process(
+            COMMAND ${GIT_EXECUTABLE} commit -m "Release ${RELEASE_VERSION}"
+            WORKING_DIRECTORY ${SOURCE_DIR}
+            COMMAND_ERROR_IS_FATAL ANY
+    )
+else()
+    message(STATUS "No changes to commit for release ${RELEASE_VERSION}")
+endif()
 execute_process(
         COMMAND ${GIT_EXECUTABLE} tag ${RELEASE_VERSION}
         WORKING_DIRECTORY ${SOURCE_DIR}
