@@ -19,4 +19,4 @@ class WidgetPluginInterface : public PluginInterface {
 
 Q_DECLARE_INTERFACE(api::WidgetPluginInterface, "org.epistatic.WidgetPluginInterface/0.9")
 
-#endif
+#endif  // DTP_WIDGETPLUGININTERFACE_H

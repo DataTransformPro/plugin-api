@@ -35,7 +35,7 @@ Namespace — all code in `src/dtp/` lives in `namespace api`:
 - Open `namespace api {` after the includes, close with `}  // namespace api`; includes stay outside.
 - Sub-namespaces nest (e.g. `api::model`) if ever needed; don't add them without asking.
 - `Q_DECLARE_INTERFACE` must stay at global scope, after the closing brace, with the qualified
-  name: `Q_DECLARE_INTERFACE(api::PluginInterface, "org.epistatic.PluginInterface/1.0")`.
+  name: `Q_DECLARE_INTERFACE(api::PluginInterface, "org.epistatic.PluginInterface/XX")`. Where `XX` is version number
   Consumers likewise use `Q_INTERFACES(api::WidgetPluginInterface)`.
 - Forward declarations of these types must be inside `namespace api`, not at global scope.
 - `using namespace api;` only in `.cpp` files, never in headers.

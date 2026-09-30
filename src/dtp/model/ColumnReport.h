@@ -1,4 +1,3 @@
-
 #ifndef DTP_COLUMNREPORT_H
 #define DTP_COLUMNREPORT_H
 #include <QMap>

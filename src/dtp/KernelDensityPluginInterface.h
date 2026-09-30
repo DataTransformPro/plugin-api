@@ -19,7 +19,7 @@ class KernelDensityPluginInterface : public PluginInterface {
     KernelDensityPluginInterface() = default;
     ~KernelDensityPluginInterface() override = default;
 
-    virtual void setTitle(const QString& title)  = 0;
+    virtual void setTitle(const QString& title) = 0;
 
     virtual void clearPlot() = 0;
 
@@ -29,7 +29,7 @@ class KernelDensityPluginInterface : public PluginInterface {
 
     virtual void setAxisPen(const QColor& penColor) = 0;
 
-    // QVector more ABI-stable (Qt version is locked across a small range)
+    // Qt container used across the plugin boundary as the Qt version is locked to a narrow range
     virtual void addData(const QVector<DensityPoint>& data) = 0;
 };
 
@@ -37,4 +37,4 @@ class KernelDensityPluginInterface : public PluginInterface {
 
 Q_DECLARE_INTERFACE(api::KernelDensityPluginInterface, "org.epistatic.KernelDensityPluginInterface/0.9")
 
-#endif
+#endif  // DTP_KERNELDENSITYPLUGININTERFACE_H

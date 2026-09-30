@@ -3,8 +3,8 @@
 
 #include "ColumnReport.h"
 
-#include <QString>
 #include <QVector>
+#include <QString>
 
 namespace api {
 

@@ -1,9 +1,9 @@
-
 #ifndef DTP_PLUGININTERFACE_H
 #define DTP_PLUGININTERFACE_H
 
 #include <QDate>
 #include <QString>
+#include <QtPlugin>
 
 #include "PluginVersion.h"
 

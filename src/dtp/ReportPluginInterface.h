@@ -3,6 +3,9 @@
 #include "PluginInterface.h"
 #include "model/FileReport.h"
 
+#include <QString>
+#include <QtPlugin>
+
 namespace api {
 
 class ReportPluginInterface : public PluginInterface {
