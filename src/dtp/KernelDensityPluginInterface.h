@@ -1,40 +1,40 @@
-#ifndef DTP_KERNELDENSITYINTERFACE_H
-#define DTP_KERNELDENSITYINTERFACE_H
-#include "WidgetPluginInterface.h"
+#ifndef DTP_KERNELDENSITYPLUGININTERFACE_H
+#define DTP_KERNELDENSITYPLUGININTERFACE_H
+#include "PluginInterface.h"
 
+#include <QColor>
 #include <QString>
 #include <QVector>
 #include <QtPlugin>
 
+namespace api {
+
 struct DensityPoint {
-    double x;
-    double density;
+    double x{};
+    double density{};
 };
 
-// Kernel density specific capabilities, split out from
-// WidgetPlugin/PluginInterface so the host can drive this plugin's
-// chart-specific behavior without ever linking against (or including a header
-// from) the closed-source concrete class.
-class KernelDensityPluginInterface : public WidgetPluginInterface {
+class KernelDensityPluginInterface : public PluginInterface {
    public:
+    KernelDensityPluginInterface() = default;
     ~KernelDensityPluginInterface() override = default;
 
-    virtual void setTitle(const QString& title) const = 0;
+    virtual void setTitle(const QString& title)  = 0;
 
-    virtual void clearPlot() const = 0;
+    virtual void clearPlot() = 0;
 
     virtual void setPen(const QColor& penColor) = 0;
 
-    virtual void setBrush(const QColor& penColor) = 0;
+    virtual void setBrush(const QColor& brushColor) = 0;
 
     virtual void setAxisPen(const QColor& penColor) = 0;
 
-    // QVector (not std::vector) because Qt's containers are more ABI-stable
-    // across builds using the same Qt version, and the host app and this
-    // plugin already share Qt across the plugin boundary.
-    virtual void addData(const QVector<DensityPoint>& data) const = 0;
+    // QVector more ABI-stable (Qt version is locked across a small range)
+    virtual void addData(const QVector<DensityPoint>& data) = 0;
 };
 
-Q_DECLARE_INTERFACE(KernelDensityPluginInterface, "org.epistatic.KernelDensityPluginInterface/1.0")
+}  // namespace api
 
-#endif  // DTP_KERNELDENSITYINTERFACE_H
+Q_DECLARE_INTERFACE(api::KernelDensityPluginInterface, "org.epistatic.KernelDensityPluginInterface/0.9")
+
+#endif

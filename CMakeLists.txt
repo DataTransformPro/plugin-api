@@ -3,7 +3,8 @@ project(plugin_api)
 
 set(CMAKE_CXX_STANDARD 20)
 
-find_package(Qt6 COMPONENTS
+# Accept Qt 6.11.0 up to and including any 6.12.x ("<6.13" excludes 6.13.0+).
+find_package(Qt6 6.11...<6.13 COMPONENTS
         Core
         Widgets
         REQUIRED)

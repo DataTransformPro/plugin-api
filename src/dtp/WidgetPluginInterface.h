@@ -1,8 +1,10 @@
-#ifndef DTP_WIDGETPLUGIN_H
-#define DTP_WIDGETPLUGIN_H
+#ifndef DTP_WIDGETPLUGININTERFACE_H
+#define DTP_WIDGETPLUGININTERFACE_H
 #include "PluginInterface.h"
 
 #include <QWidget>
+
+namespace api {
 
 class WidgetPluginInterface : public PluginInterface {
    public:
@@ -13,6 +15,8 @@ class WidgetPluginInterface : public PluginInterface {
     virtual QWidget* createWidget() = 0;
 };
 
-Q_DECLARE_INTERFACE(WidgetPluginInterface, "org.epistatic.WidgetPluginInterface/1.0")
+}  // namespace api
 
-#endif  // DTP_WIDGETPLUGIN_H
+Q_DECLARE_INTERFACE(api::WidgetPluginInterface, "org.epistatic.WidgetPluginInterface/0.9")
+
+#endif

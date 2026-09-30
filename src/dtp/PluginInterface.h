@@ -7,6 +7,8 @@
 
 #include "PluginVersion.h"
 
+namespace api {
+
 enum class LicenseStatus {
     Unlicensed,  // no key ever activated
     Valid,
@@ -26,18 +28,26 @@ class PluginInterface {
     virtual bool activateLicense(const QString& pastedLicenseText) = 0;
 
     virtual LicenseStatus licenseStatus() const = 0;
+
     virtual QDate licenseExpiryDate() const = 0;
 
+    // Non-copyable and non-movable: a plugin is a single QObject-owned instance
+    // handled through base pointers, so copying or moving would slice it.
     PluginInterface(const PluginInterface&) = delete;
+
     PluginInterface& operator=(const PluginInterface&) = delete;
-    PluginInterface(PluginInterface&&) noexcept = delete;
-    PluginInterface& operator=(PluginInterface&&) noexcept = delete;
+
+    PluginInterface(PluginInterface&&) = delete;
+
+    PluginInterface& operator=(PluginInterface&&) = delete;
 };
+
+}  // namespace api
 
 // Unique Interface Identifier for Qt's meta-object system.
 // Bump the trailing version whenever the interface shape changes: a plugin
-// built against 1.0 then fails qobject_cast cleanly against a 1.1 host,
+// built against 0.9 then fails qobject_cast cleanly against a 0.10 host,
 // instead of loading with a vtable mismatch.
-Q_DECLARE_INTERFACE(PluginInterface, "org.epistatic.PluginInterface/1.0")
+Q_DECLARE_INTERFACE(api::PluginInterface, "org.epistatic.PluginInterface/0.9")
 
 #endif  // DTP_PLUGININTERFACE_H

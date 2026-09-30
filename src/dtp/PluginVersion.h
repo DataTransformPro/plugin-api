@@ -3,6 +3,8 @@
 
 #include <QString>
 
+namespace api {
+
 struct PluginVersion {
     int major;
     int minor;
@@ -15,9 +17,9 @@ struct PluginVersion {
         return QString("%1.%2.%3").arg(major).arg(minor).arg(patch);
     }
 
-    bool operator==(const PluginVersion& rhs) const {
-        return major == rhs.major && minor == rhs.minor && patch == rhs.patch;
-    }
+    bool operator==(const PluginVersion& rhs) const = default;
 };
 
-#endif  // DTP_PLUGINVERSION_H
+}  // namespace api
+
+#endif

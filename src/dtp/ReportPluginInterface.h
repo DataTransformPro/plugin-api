@@ -3,15 +3,18 @@
 #include "PluginInterface.h"
 #include "model/FileReport.h"
 
+namespace api {
+
 class ReportPluginInterface : public PluginInterface {
    public:
     ReportPluginInterface() = default;
     ~ReportPluginInterface() override = default;
 
-    // application owns the widget created
     virtual QString createReport(const FileReport& report) = 0;
 };
 
-Q_DECLARE_INTERFACE(ReportPluginInterface, "org.epistatic.ReportPluginInterface/1.0")
+}  // namespace api
+
+Q_DECLARE_INTERFACE(api::ReportPluginInterface, "org.epistatic.ReportPluginInterface/0.9")
 
 #endif  // DTP_REPORTPLUGININTERFACE_H
