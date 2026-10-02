@@ -35,6 +35,6 @@ class KernelDensityPluginInterface : public PluginInterface {
 
 }  // namespace api
 
-Q_DECLARE_INTERFACE(api::KernelDensityPluginInterface, "org.epistatic.KernelDensityPluginInterface/0.9")
+Q_DECLARE_INTERFACE(api::KernelDensityPluginInterface, DTP_PLUGIN_INTERFACE("org.epistatic.KernelDensityPluginInterface"))
 
 #endif  // DTP_KERNELDENSITYPLUGININTERFACE_H

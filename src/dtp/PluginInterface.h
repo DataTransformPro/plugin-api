@@ -5,6 +5,7 @@
 #include <QString>
 #include <QtPlugin>
 
+#include "Version.h"
 #include "PluginVersion.h"
 
 namespace api {
@@ -45,9 +46,9 @@ class PluginInterface {
 }  // namespace api
 
 // Unique Interface Identifier for Qt's meta-object system.
-// Bump the trailing version whenever the interface shape changes: a plugin
+// Bump DTP_PLUGIN_VERSION in CMakeLists.txt whenever the interface shape changes: a plugin
 // built against 0.9 then fails qobject_cast cleanly against a 0.10 host,
 // instead of loading with a vtable mismatch.
-Q_DECLARE_INTERFACE(api::PluginInterface, "org.epistatic.PluginInterface/0.9")
+Q_DECLARE_INTERFACE(api::PluginInterface, DTP_PLUGIN_INTERFACE("org.epistatic.PluginInterface"))
 
 #endif  // DTP_PLUGININTERFACE_H

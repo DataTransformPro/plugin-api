@@ -10,7 +10,7 @@ namespace api {
 
 struct FileReport {
     // See ColumnReport::version — same rule applies here: bump this AND
-    // ReportPluginInterface's Q_DECLARE_INTERFACE version together whenever
+    // DTP_PLUGIN_VERSION in CMakeLists.txt together whenever
     // a field here is added/removed/reordered/retyped.
     static constexpr quint16 version = 1;
     QString path;

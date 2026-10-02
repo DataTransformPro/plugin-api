@@ -10,6 +10,7 @@ find_package(Qt6 6.11...<6.13 COMPONENTS
         REQUIRED)
 
 set(PLUGIN_API_HEADERS
+        src/dtp/Version.h
         src/dtp/PluginVersion.h
         src/dtp/PluginInterface.h
         src/dtp/KernelDensityPluginInterface.h
@@ -30,6 +31,13 @@ target_include_directories(plugin_api INTERFACE
 target_link_libraries(plugin_api INTERFACE
         Qt::Widgets
 )
+
+# single source of truth for the interface version in every Q_DECLARE_INTERFACE IID
+# (see InterfaceVersion.h). Unrelated to the VERSION file, which is this repo's release tag.
+# It is passed to the compiler (and moc) of everything linking plugin_api, and cached so a
+# plugin pulling plugin_api in via FetchContent can read it for its Q_PLUGIN_METADATA json
+set(DTP_PLUGIN_VERSION "0.9.0" CACHE INTERNAL "plugin interface version")
+target_compile_definitions(plugin_api INTERFACE DTP_PLUGIN_VERSION="${DTP_PLUGIN_VERSION}")
 
 # plugin_api is header-only (INTERFACE), so nothing ever actually compiles
 # these headers on their own. Generate one stub .cpp per header that just

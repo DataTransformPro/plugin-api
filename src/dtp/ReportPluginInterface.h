@@ -18,6 +18,6 @@ class ReportPluginInterface : public PluginInterface {
 
 }  // namespace api
 
-Q_DECLARE_INTERFACE(api::ReportPluginInterface, "org.epistatic.ReportPluginInterface/0.9")
+Q_DECLARE_INTERFACE(api::ReportPluginInterface, DTP_PLUGIN_INTERFACE("org.epistatic.ReportPluginInterface"))
 
 #endif  // DTP_REPORTPLUGININTERFACE_H
