@@ -6,7 +6,7 @@
 
 namespace api {
 
-class WidgetPluginInterface : public PluginInterface {
+class WidgetPluginInterface : public virtual PluginInterface {
    public:
     WidgetPluginInterface() = default;
     ~WidgetPluginInterface() override = default;

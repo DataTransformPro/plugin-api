@@ -14,7 +14,7 @@ struct DensityPoint {
     double density{};
 };
 
-class KernelDensityPluginInterface : public PluginInterface {
+class KernelDensityPluginInterface : public virtual PluginInterface {
    public:
     KernelDensityPluginInterface() = default;
     ~KernelDensityPluginInterface() override = default;

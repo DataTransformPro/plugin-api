@@ -8,7 +8,7 @@
 
 namespace api {
 
-class ReportPluginInterface : public PluginInterface {
+class ReportPluginInterface : public virtual PluginInterface {
    public:
     ReportPluginInterface() = default;
     ~ReportPluginInterface() override = default;

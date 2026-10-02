@@ -17,6 +17,9 @@ enum class LicenseStatus {
     Invalid  // key present but fails verification (tampered/wrong plugin/corrupt)
 };
 
+// Derived interfaces must inherit this with `public virtual`: a plugin implementing several
+// of them then holds a single PluginInterface subobject, so it can list api::PluginInterface
+// in Q_INTERFACES and qobject_cast<api::PluginInterface*> is unambiguous.
 class PluginInterface {
    public:
     PluginInterface() = default;
