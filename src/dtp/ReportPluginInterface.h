@@ -8,6 +8,10 @@
 
 namespace api {
 
+/**
+ * Interface which format data set data into a string.
+ * The format and layout is defined by the plugin.
+ */
 class ReportPluginInterface : public virtual PluginInterface {
    public:
     ReportPluginInterface() = default;
