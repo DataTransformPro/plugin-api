@@ -3,13 +3,13 @@
 #include "PluginInterface.h"
 #include "model/FileReport.h"
 
-#include <QString>
+#include <QTextDocument>
 #include <QtPlugin>
 
 namespace api {
 
 /**
- * Interface which format data set data into a string.
+ * Interface which formats data set data into a text document.
  * The format and layout is defined by the plugin.
  */
 class ReportPluginInterface : public virtual PluginInterface {
@@ -17,7 +17,12 @@ class ReportPluginInterface : public virtual PluginInterface {
     ReportPluginInterface() = default;
     ~ReportPluginInterface() override = default;
 
-    virtual QString createReport(const FileReport& report) = 0;
+    // The application owns `document` and may keep it after the plugin is unloaded, so the
+    // plugin must only fill it with content (text, formatting, tables, resources such as
+    // QImage). It must not leave behind anything whose code lives in the plugin: no child
+    // QObjects, signal connections, custom QTextObjectInterface handlers, or a document layout
+    // subclass.
+    virtual void createReport(const FileReport& report, QTextDocument& document) = 0;
 };
 
 }  // namespace api
