@@ -5,6 +5,7 @@
 
 #include <QtGlobal>
 #include <QString>
+
 namespace api {
 
 /**

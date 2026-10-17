@@ -2,6 +2,7 @@
 #define DTP_SCRIPTPLUGININTERFACE_H
 #include "PluginInterface.h"
 #include "model/FileReport.h"
+#include "model/PluginResult.h"
 #include "model/ScriptSpec.h"
 
 #include <QTextDocument>
@@ -23,7 +24,7 @@ class ScriptPluginInterface : public virtual PluginInterface {
     // QImage). It must not leave behind anything whose code lives in the plugin: no child
     // QObjects, signal connections, custom QTextObjectInterface handlers, or a document layout
     // subclass.
-    virtual void createScript(const ScriptSpec& spec, const FileReport& report, QTextDocument& document) = 0;
+    virtual PluginResult createScript(const ScriptSpec& spec, const FileReport& report, QTextDocument& document) = 0;
 };
 
 }  // namespace api
