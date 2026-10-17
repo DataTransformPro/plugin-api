@@ -18,6 +18,9 @@ set(PLUGIN_API_HEADERS
         src/dtp/model/FileReport.h
         src/dtp/model/ColumnReport.h
         src/dtp/ReportPluginInterface.h
+        src/dtp/model/ScriptSpec.h
+        src/dtp/model/ScriptLanguage.h
+        src/dtp/ScriptPluginInterface.h
 )
 
 add_library(plugin_api INTERFACE
