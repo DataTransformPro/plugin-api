@@ -18,6 +18,9 @@ set(PLUGIN_API_HEADERS
         src/dtp/model/FileReport.h
         src/dtp/model/ColumnReport.h
         src/dtp/ReportPluginInterface.h
+        src/dtp/model/ScriptSpec.h
+        src/dtp/model/ScriptLanguage.h
+        src/dtp/ScriptPluginInterface.h
 )
 
 add_library(plugin_api INTERFACE
@@ -36,7 +39,7 @@ target_link_libraries(plugin_api INTERFACE
 # (see InterfaceVersion.h). Unrelated to the VERSION file, which is this repo's release tag.
 # It is passed to the compiler (and moc) of everything linking plugin_api, and cached so a
 # plugin pulling plugin_api in via FetchContent can read it for its Q_PLUGIN_METADATA json
-set(DTP_PLUGIN_VERSION "0.11.0" CACHE INTERNAL "plugin interface version")
+set(DTP_PLUGIN_VERSION "0.12.0" CACHE INTERNAL "plugin interface version")
 target_compile_definitions(plugin_api INTERFACE DTP_PLUGIN_VERSION="${DTP_PLUGIN_VERSION}")
 
 # plugin_api is header-only (INTERFACE), so nothing ever actually compiles
