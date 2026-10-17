@@ -6,7 +6,7 @@
 #include <QtPlugin>
 
 #include "Version.h"
-#include "PluginVersion.h"
+#include "model/PluginVersion.h"
 
 namespace api {
 
