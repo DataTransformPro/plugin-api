@@ -1,5 +1,7 @@
 # plugin-api
 
+This includes all the common interfaces for Qt Plugins for DataTransformPro application. None of the deliverables here are directly usable or useful.
+
 ## Versioning
 
 There are two independent version numbers:
